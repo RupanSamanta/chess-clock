@@ -2,6 +2,7 @@ import { ArrowLeft, Check } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { FieldLabel, FieldContent, FieldTitle } from "@/components/ui/field";
+import { Link } from "react-router";
 
 const AppSettings = () => {
     const colors = [
@@ -21,9 +22,12 @@ const AppSettings = () => {
         <div className="p-5">
             <div className="mb-10 flex justify-between items-center text-md font-bold">
                 <div className="flex items-center gap-5">
-                    <Button variant="ghost" size="icon">
-                        <ArrowLeft strokeWidth={3} />
-                    </Button> App Settings
+                    <Link to="/timer-controls">
+                        <Button variant="ghost" size="icon" className="w-fit">
+                            <ArrowLeft strokeWidth={3} />
+                        </Button>
+                    </Link>
+                    App Settings
                 </div>
             </div>
             <div className="w-full max-w-md flex flex-col justify-top gap-4">

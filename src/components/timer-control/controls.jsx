@@ -1,24 +1,33 @@
 import { ArrowLeft, Plus, Settings } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Presets from "./presets"
+import { Link } from "react-router"
 
 const TimerControl = () => {
     return (
         <div className="p-5">
             <div className="mb-10 flex justify-between items-center text-md font-bold">
                 <div className="flex items-center gap-5">
-                    <Button variant="ghost" size="icon">
-                        <ArrowLeft strokeWidth={3} />
-                    </Button> Time Controls
+                    <Link to="/">
+                        <Button variant="ghost" size="icon" className="w-fit">
+                            <ArrowLeft strokeWidth={3} />
+                        </Button>
+                    </Link> Time Controls
                 </div>
-                <Button variant="ghost" size="icon"><Settings /></Button>
+                <Link to="/settings">
+                    <Button variant="ghost" size="icon" className="w-fit">
+                        <Settings strokeWidth={3} />
+                    </Button>
+                </Link>
             </div>
             <div className="w-full max-w-md flex flex-col justify-top gap-4">
                 <div className="flex items-center justify-between">
                     <p className="text-sm">Presets</p>
-                    <Button variant="outline" size="sm" className="font-normal">
-                        <Plus data-icon="inline-start"/> New Custom Time
-                    </Button>
+                    <Link to="/new-custom-time">
+                        <Button variant="outline" size="sm" className="font-normal">
+                            <Plus data-icon="inline-start" /> New Custom Time
+                        </Button>
+                    </Link>
                 </div>
                 <Presets />
             </div>
