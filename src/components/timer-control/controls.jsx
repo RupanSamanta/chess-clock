@@ -22,7 +22,7 @@ const TimerControl = () => {
                 </div>
                 <Presets />
             </div>
-            <Button variant="default" className="absolute bottom-0 left-1/2 h-12 w-[calc(100%-2.5rem)] max-w-md -translate-x-1/2 -translate-y-1/2 font-bold text-lg">
+            <Button variant="default" className="absolute bottom-0 left-1/2 h-12 w-[calc(100%-2.5rem)] max-w-md -translate-x-1/2 mb-5 font-bold text-lg">
                 Start
             </Button>
         </div>

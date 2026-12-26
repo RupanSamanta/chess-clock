@@ -1,8 +1,10 @@
-import CustomTime from "@/components/timer-control/custom-time";
+import AppSettings from "./components/app-settings/settings";
 
 function App() {
   return (
-    <CustomTime />
+    <>
+      <AppSettings />
+    </>
   )
 }
 
