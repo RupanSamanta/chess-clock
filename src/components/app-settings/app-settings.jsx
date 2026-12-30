@@ -3,26 +3,14 @@ import { Button } from "@/components/ui/button"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { FieldLabel, FieldContent, FieldTitle } from "@/components/ui/field";
 import { Link } from "react-router";
+import colors from "./colors";
 
 const AppSettings = () => {
-    const colors = [
-        { id: "sage-emerald", name: "Sage Emerald", value: "#3b8068" },
-        { id: "deep-teal", name: "Deep Teal", value: "#4d7e7c" },
-        { id: "moss-olive", name: "Moss Olive", value: "#7d804c" },
-        { id: "warm-amber", name: "Warm Amber", value: "#b38e3d" },
-        { id: "burnt-sienna", name: "Burnt Sienna", value: "#a96343" },
-        { id: "coral-rose", name: "Coral Rose", value: "#b85b5f" },
-        { id: "dusty-rose", name: "Dusty Rose", value: "#b35e87" },
-        { id: "smoky-lilac", name: "Smoky Lilac", value: "#9277a0" },
-        { id: "muted-iris", name: "Muted Iris", value: "#7663b5" },
-        { id: "slate-blue", name: "Slate Blue", value: "#5276ac" },
-    ];
-
     return (
         <div className="p-5">
             <div className="mb-10 flex justify-between items-center text-md font-bold">
                 <div className="flex items-center gap-5">
-                    <Link to="/timer-controls">
+                    <Link to="/timer-settings">
                         <Button variant="ghost" size="icon" className="w-fit">
                             <ArrowLeft strokeWidth={3} />
                         </Button>
