@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import Presets from "./presets"
 import { Link } from "react-router"
 
-const TimerControl = () => {
+const TimerSettings = () => {
     return (
         <div className="p-5">
             <div className="mb-10 flex justify-between items-center text-md font-bold">
@@ -14,7 +14,7 @@ const TimerControl = () => {
                         </Button>
                     </Link> Time Controls
                 </div>
-                <Link to="/settings">
+                <Link to="/app-settings">
                     <Button variant="ghost" size="icon" className="w-fit">
                         <Settings strokeWidth={3} />
                     </Button>
@@ -38,4 +38,4 @@ const TimerControl = () => {
     )
 }
 
-export default TimerControl
+export default TimerSettings

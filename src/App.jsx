@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router";
-import AppSettings from "@/components/app-settings/settings";
-import TimerControl from "@/components/timer-control/controls";
-import CustomTime from "@/components/timer-control/custom-time";
+import AppSettings from "@/components/app-settings/app-settings";
+import TimerSettings from "@/components/timer-settings/timer-settings";
+import CustomTime from "@/components/timer-settings/custom-time";
 import Timer from "@/components/timer/timer";
 
 function App() {
@@ -9,8 +9,8 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Timer />} />
-        <Route path="/timer-controls" element={<TimerControl />} />
-        <Route path="/settings" element={<AppSettings />} />
+        <Route path="/timer-settings" element={<TimerSettings />} />
+        <Route path="/app-settings" element={<AppSettings />} />
         <Route path="/new-custom-time" element={<CustomTime />} />
       </Routes>
     </BrowserRouter>

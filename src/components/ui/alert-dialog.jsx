@@ -148,9 +148,10 @@ function AlertDialogAction({
   ...props
 }) {
   return (
-    <Button
+    <AlertDialogPrimitive.Close
       data-slot="alert-dialog-action"
       className={cn(className)}
+      render={<Button />}
       {...props}
     />
   )

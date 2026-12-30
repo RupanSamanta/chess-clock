@@ -14,7 +14,7 @@ const formatTime = (totalMilliseconds = 0) => {
         return `${minutes}:${seconds.toString().padStart(2, "0")}`;
     }
 
-    return seconds < 10 ? `${seconds}.${tenths}` : seconds;
+    return seconds < 10 && seconds > 0 ? `${seconds}.${tenths}` : seconds;
 };
 
 export default formatTime;

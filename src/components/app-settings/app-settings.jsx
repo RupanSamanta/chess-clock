@@ -10,7 +10,7 @@ const AppSettings = () => {
         <div className="p-5">
             <div className="mb-10 flex justify-between items-center text-md font-bold">
                 <div className="flex items-center gap-5">
-                    <Link to="/timer-controls">
+                    <Link to="/timer-settings">
                         <Button variant="ghost" size="icon" className="w-fit">
                             <ArrowLeft strokeWidth={3} />
                         </Button>
