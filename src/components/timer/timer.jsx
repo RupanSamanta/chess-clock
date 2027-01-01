@@ -4,8 +4,8 @@ import TimerControl from "./timer-control";
 
 const Timer = () => {
     const timer = [
-        { duration: 15, increment: 0, label: "10 min"},
-        { duration: 11, increment: 0, label: "10 min"}
+        { id: "ten-minutes", label: "10 min", duration: 600, increment: 0 },
+        { id: "ten-minutes", label: "10 min", duration: 600, increment: 0 },
     ];
     const [activePlayer, setActivePlayer] = useState(null);
     const [isRunning, setIsRunning] = useState(false);

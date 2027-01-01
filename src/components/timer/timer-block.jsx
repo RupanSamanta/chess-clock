@@ -3,7 +3,7 @@ import formatTime from "./format-time"
 const TimerBlock = ({ data, rotate, clickHandler }) => {
     const formattedTime = formatTime(data.time);
     return (
-        <div className="flex flex-1 flex-col justify-between items-center gap-7 p-6 bg-mist-500 text-[#1f1f1f]"
+        <div className="flex flex-1 flex-col justify-between items-center gap-7 p-6 bg-primary text-[#1f1f1f]"
             style={{ 
                 transform: rotate ? "rotate(180deg)" : "rotate(0)",
                 backgroundColor: formattedTime == 0 ? "tomato" : ""
