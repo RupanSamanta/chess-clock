@@ -1,9 +1,26 @@
 import { ArrowLeft, Plus, Settings } from "lucide-react"
+import { useState } from "react";
 import { Button } from "@/components/ui/button"
 import Presets from "./presets"
-import { Link } from "react-router"
+import { Link, useNavigate } from "react-router"
+import presets from "./preset-options";
+import { useTimer } from "@/contexts/timer-context";
 
 const TimerSettings = () => {
+    const navigate = useNavigate();
+    const { timerData, setTimerData } = useTimer();
+    const [selectedPresetId, setSelectedPresetId] = useState(timerData.id);
+
+    const handleStart = () => {
+        const selectedPreset = presets.find((preset) => preset.id === selectedPresetId);
+        if (!selectedPreset) {
+            throw new Error(`Unknown timer preset: ${selectedPresetId}`);
+        }
+
+        setTimerData(selectedPreset);
+        navigate("/");
+    };
+
     return (
         <div className="p-5">
             <div className="mb-10 flex justify-between items-center text-md font-bold">
@@ -29,9 +46,13 @@ const TimerSettings = () => {
                         </Button>
                     </Link>
                 </div>
-                <Presets />
+                <Presets value={selectedPresetId} onValueChange={setSelectedPresetId} />
             </div>
-            <Button variant="default" className="absolute bottom-0 left-1/2 h-12 w-[calc(100%-2.5rem)] max-w-md -translate-x-1/2 mb-5 font-bold text-lg">
+            <Button
+                variant="default"
+                onClick={handleStart}
+                className="absolute bottom-0 left-1/2 h-12 w-[calc(100%-2.5rem)] max-w-md -translate-x-1/2 mb-5 font-bold text-lg"
+            >
                 Start
             </Button>
         </div>

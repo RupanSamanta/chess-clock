@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import TimerBlock from "./timer-block";
 import TimerControl from "./timer-control";
+import { useTimer } from "@/contexts/timer-context";
 
 const Timer = () => {
-    const timer = [
-        { id: "ten-minutes", label: "10 min", duration: 600, increment: 0 },
-        { id: "ten-minutes", label: "10 min", duration: 600, increment: 0 },
-    ];
+    const { timerData } = useTimer();
+    const timer = [timerData, timerData];
     const [activePlayer, setActivePlayer] = useState(null);
     const [isRunning, setIsRunning] = useState(false);
     const initialTimes = timer.map(({ duration }) => duration * 1000);
@@ -18,7 +17,7 @@ const Timer = () => {
     const handleBlockClick = (player) => {
         const now = performance.now();
 
-        if (activePlayer === null) {
+        if (activePlayer === null || !isRunning) {
             if (timesRef.current.some((time) => time <= 0)) return;
 
             lastTickAt.current = now;
@@ -27,7 +26,6 @@ const Timer = () => {
             return;
         }
 
-        if (!isRunning) return;
         if (player === activePlayer) return;
 
         setMoves((moves) => {
@@ -39,6 +37,9 @@ const Timer = () => {
         const elapsed = now - lastTickAt.current;
         const updatedTimes = [...timesRef.current];
         updatedTimes[activePlayer] = Math.max(0, updatedTimes[activePlayer] - elapsed);
+        if (updatedTimes[activePlayer] > 0) {
+            updatedTimes[activePlayer] += timer[activePlayer].increment * 1000;
+        }
         timesRef.current = updatedTimes;
         setTimes(updatedTimes);
         lastTickAt.current = now;
@@ -100,7 +101,7 @@ const Timer = () => {
         setTimes(initialTimes);
         timesRef.current = initialTimes;
         setMoves([0, 0]);
-        setActivePlayer(null);
+        setActivePlayer((player) => player ?? 0);
         setIsRunning(false);
         lastTickAt.current = null;
     }
@@ -108,6 +109,7 @@ const Timer = () => {
     return (
         <div className="w-full min-h-svh flex flex-col justify-between">
             <TimerBlock
+                style={{ filter: `grayscale(${activePlayer === 0 && isRunning ? 0 : 1})` }}
                 rotate={true}
                 data={{
                     label: timer[0].label,
@@ -123,6 +125,7 @@ const Timer = () => {
                 canTogglePlayback={activePlayer !== null}
             />
             <TimerBlock
+                style={{ filter: `grayscale(${activePlayer === 1 && isRunning ? 0 : 1})` }}
                 rotate={false}
                 data={{
                     label: timer[1].label,

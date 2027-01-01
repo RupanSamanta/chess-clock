@@ -4,10 +4,14 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Link } from "react-router";
 
 const TimerControl = ({ handleReset, handleTogglePlayback, isRunning, canTogglePlayback }) => {
+    const handleResetTrigger = () => {
+        if (isRunning) handleTogglePlayback();
+    };
+
     return (
         <div className="grid grid-cols-4 place-items-center p-4">
             <AlertDialog>
-                <AlertDialogTrigger render={<Button variant="ghost" className="size-10"><RotateCw className="size-6" /></Button>} />
+                <AlertDialogTrigger render={<Button variant="ghost" className="size-10" onClick={handleResetTrigger}><RotateCw className="size-6" /></Button>} />
                 <AlertDialogContent size="sm">
                     <AlertDialogHeader>
                         <AlertDialogMedia>
@@ -36,7 +40,12 @@ const TimerControl = ({ handleReset, handleTogglePlayback, isRunning, canToggleP
                 {isRunning ? <Pause className="size-6" /> : <Play className="size-6" />}
             </Button>
             <Link to="/timer-settings">
-                <Button variant="ghost" className="size-10"><TimerIcon className="size-6" /></Button>
+                <Button variant="ghost" 
+                    className="size-10"
+                    onClick={handleResetTrigger}
+                >
+                    <TimerIcon className="size-6" />
+                </Button>
             </Link>
             <Button variant="ghost" size="icon-lg">
                 <Volume2Icon className="size-6" />

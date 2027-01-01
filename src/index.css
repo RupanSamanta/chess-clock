@@ -183,6 +183,7 @@
   max-width: 100%;
   margin: 0 auto;
   min-height: 100svh;
+  user-select: none;
 }
 
 input[type="number"]::-webkit-outer-spin-button,
