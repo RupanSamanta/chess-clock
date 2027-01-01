@@ -19,6 +19,7 @@ function RadioGroup({
 function RadioGroupItem({
   className,
   icon: Icon = ChessPawn,
+  iconClassName,
   ...props
 }) {
   return (
@@ -34,7 +35,10 @@ function RadioGroupItem({
         data-slot="radio-group-indicator"
         className="flex size-4 items-center justify-center"
       >
-        <Icon strokeWidth={3} className="size-3 text-primary-foreground" />
+        <Icon
+          strokeWidth={3}
+          className={cn("size-3 text-primary-foreground", iconClassName)}
+        />
       </RadioPrimitive.Indicator>
     </RadioPrimitive.Root>
   )
