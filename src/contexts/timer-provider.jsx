@@ -9,9 +9,14 @@ if (!defaultTimer) {
 
 export function TimerProvider({ children }) {
   const [timerData, setTimerData] = useState(defaultTimer);
+  const [presetOptions, setPresetOptions] = useState(presets);
+
+  const addPreset = (preset) => {
+    setPresetOptions((currentPresets) => [...currentPresets, preset]);
+  };
 
   return (
-    <TimerContext.Provider value={{ timerData, setTimerData }}>
+    <TimerContext.Provider value={{ timerData, setTimerData, presetOptions, addPreset }}>
       {children}
     </TimerContext.Provider>
   );

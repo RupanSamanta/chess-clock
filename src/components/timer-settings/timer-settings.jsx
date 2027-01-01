@@ -3,16 +3,15 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button"
 import Presets from "./presets"
 import { Link, useNavigate } from "react-router"
-import presets from "./preset-options";
 import { useTimer } from "@/contexts/timer-context";
 
 const TimerSettings = () => {
     const navigate = useNavigate();
-    const { timerData, setTimerData } = useTimer();
+    const { timerData, setTimerData, presetOptions } = useTimer();
     const [selectedPresetId, setSelectedPresetId] = useState(timerData.id);
 
     const handleStart = () => {
-        const selectedPreset = presets.find((preset) => preset.id === selectedPresetId);
+        const selectedPreset = presetOptions.find((preset) => preset.id === selectedPresetId);
         if (!selectedPreset) {
             throw new Error(`Unknown timer preset: ${selectedPresetId}`);
         }
@@ -46,7 +45,11 @@ const TimerSettings = () => {
                         </Button>
                     </Link>
                 </div>
-                <Presets value={selectedPresetId} onValueChange={setSelectedPresetId} />
+                <Presets
+                    presets={presetOptions}
+                    value={selectedPresetId}
+                    onValueChange={setSelectedPresetId}
+                />
             </div>
             <Button
                 variant="default"

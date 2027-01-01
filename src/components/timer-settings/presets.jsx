@@ -1,8 +1,7 @@
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { FieldContent, FieldLabel, FieldTitle } from "@/components/ui/field";
-import presets from "./preset-options";
 
-const Presets = ({ value, onValueChange }) => {
+const Presets = ({ presets, value, onValueChange }) => {
     return (
         <RadioGroup
             value={value}
